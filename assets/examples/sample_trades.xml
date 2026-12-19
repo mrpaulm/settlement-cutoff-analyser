@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Trades>
+  <!-- customer export -->
+  <Trade>
+    <TradeID>T001</TradeID>
+    <Market>CREST</Market>
+    <SettlementType>DVP</SettlementType>
+    <Currency>GBP</Currency>
+    <TimeZone>Tokyo</TimeZone>
+  </Trade>
+  <Trade>
+    <TradeID>T002</TradeID>
+    <Market>DTC</Market>
+    <SettlementType>FOP</SettlementType>
+    <Currency>USD</Currency>
+    <TimeZone>London</TimeZone>
+  </Trade>
+</Trades>
