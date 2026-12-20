@@ -1,0 +1,20 @@
+{
+  "name": "settlement-cutoff-analyser",
+  "description": "Analyses a customer's securities trade data against a Settlement Cut Off Times masterfile and returns an exact copy of the file with extra columns: the settlement cut-off converted to the customer's local time zone, and the hours difference from the market's own cut-off.",
+  "version": "1.0.0",
+  "license": "MIT",
+  "author": {
+    "name": "Paul Michael"
+  },
+  "homepage": "https://github.com/mrpaulm/settlement-cutoff-analyser",
+  "repository": "https://github.com/mrpaulm/settlement-cutoff-analyser",
+  "keywords": [
+    "settlement",
+    "cut-off",
+    "securities",
+    "trade-data",
+    "time-zones",
+    "dvp",
+    "fop"
+  ]
+}
