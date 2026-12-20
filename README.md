@@ -1,28 +1,56 @@
-Settlement cut-off analyser
+# Settlement Cut-Off Analyser
 
-Takes a customer's trade data and returns the same data, unchanged, with cut-off columns added on the right. 
-The calculation is done by a script, not by hand, because the result must be repeatable, must match the workbook 
-exactly, and must be callable from outside Claude (see references/external_integration.md).
+A Claude skill that takes a customer's securities trade data, checks it against a Settlement Cut Off Times masterfile, and returns the same data, unchanged, with two columns added on the right:
 
-What the customer must provide
+1. **Local cut-off time**: the settlement cut-off converted to the customer's local time zone.
+2. **Hours difference**: the difference in hours between the customer's local cut-off and the market's own cut-off.
 
-Trade data is mandatory: a file, or text pasted into the chat. If neither has been supplied, ask for it before 
-doing anything else.
+The calculation is done by a script, not by hand, because the result must be repeatable, must match the workbook exactly, and must be callable from outside Claude (see [external_integration.md](references/external_integration.md)).
 
-Accepted formats: CSV, tab-delimited (TSV/TXT), XML, Excel (.xlsx or .xlsm), or pasted text. Old Excel formats 
-(.xls, .xlsb) and anything else (PDF, images, Word) are not accepted: ask the customer to re-save as .xlsx or CSV. 
-The data comes back in the form it arrived in (Excel in, Excel out; XML in, XML out; pasted text in, pasted text out).
-Clearly labelled data: a header row (CSV/TSV/Excel/pasted text) or named elements/attributes (XML). In Excel the 
-header can sit below a title block (the script looks in the first 30 rows, and uses the first sheet that 
-has one; --sheet picks a sheet). Unlabelled data gets misread, so if the labels are missing or 
-cryptic, ask the customer what each column is rather than guessing.
+It is useful for DVP/FOP deadlines and for CSD or depository deadlines (CREST, T2S, DTC, Euroclear, CHESS, JASDEC and others) whenever you need to tell a client what a market deadline means in their own time zone.
 
-Required fields: the securities market (e.g. Market: CREST, DTC, T2S...) and the customer's time zone (e.g. Time 
-Zone: "London", "Tokyo", "America/New_York", "UTC+1").
+## Install (Claude Code)
 
-Strongly recommended: settlement type (DVP/FOP, also RVP, DFOP, RFOP) and settlement currency. Several 
-markets have different cut-offs by type or currency (Euroclear Bank, SIX SIS, SGX CDP), so without these some 
-rows cannot be resolved.
+```
+/plugin marketplace add mrpaulm/settlement-cutoff-analyser
+/plugin install settlement-cutoff-analyser@settlement-cutoff-analyser
+```
 
-Column names do not have to match exactly; scripts/add_cutoff_columns.py recognises common synonyms (see 
-references/matching_rules.md).
+Check it installed with `/plugin list`.
+
+## Install (Claude desktop app)
+
+1. Go to the [Releases](../../releases) page.
+2. Download `settlement-cutoff-analyser.skill` from the latest release.
+3. Open it in the Claude desktop app and click **Save skill**.
+
+## Usage
+
+Upload your trade data (CSV, tab-delimited, XML or Excel) or paste it into the chat, then ask, for example:
+
+> Add settlement cut-off times in each customer's local time zone to this trade file.
+
+Claude returns a copy of your file with the two new columns added.
+
+## What's in this repo
+
+| Path | Purpose |
+|------|---------|
+| `SKILL.md` | The skill instructions Claude follows |
+| `Settlement_Cut_Off_Times.xlsx` | The Settlement Cut Off Times masterfile |
+| `add_cutoff_columns.py` | The script that adds the two columns |
+| `matching_rules.md` | How trade rows are matched to masterfile entries |
+| `external_integration.md` | Calling the script from outside Claude |
+| `examples/` | Sample input and output files |
+| `references/` | Supporting reference material |
+| `scripts/` | Supporting scripts |
+| `assets/` | Supporting assets |
+
+## Notes
+
+- Cut-off times change. Confirm them against the official CSD or depository sources before relying on the output.
+- Replace `Settlement_Cut_Off_Times.xlsx` with your own up-to-date masterfile if you need different or newer times.
+
+## Feedback
+
+Found a bug or a wrong cut-off time? Please [open an issue](../../issues).
