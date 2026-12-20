@@ -1,0 +1,24 @@
+{
+  "name": "settlement-cutoff-analyser",
+  "owner": {
+    "name": "Paul Michael"
+  },
+  "plugins": [
+    {
+      "name": "settlement-cutoff-analyser",
+      "source": "./",
+      "description": "Adds customer-local settlement cut-off times and hours differences to securities trade data, using a Settlement Cut Off Times masterfile.",
+      "version": "1.0.0",
+      "author": {
+        "name": "Paul Michael"
+      },
+      "keywords": [
+        "settlement",
+        "cut-off",
+        "securities",
+        "trade-data",
+        "time-zones"
+      ]
+    }
+  ]
+}
